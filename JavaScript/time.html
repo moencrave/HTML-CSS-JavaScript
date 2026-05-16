@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color: black;
+        }
+        .container{
+            background-color: aqua;
+            width: 500px;
+            height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+    </div>
+
+    <script>
+        // container = document.querySelector(".container")
+
+        // setInterval(()=>{
+        //     let a = new Date();
+        //     container.innerText = a.getMinutes();
+        // }, 1000)
+
+
+        let b = fetch("https://api.open-meteo.com/v1/forecast?latitude=33.69&longitude=73.06&current=temperature_2m")
+        b.then((response)=>{
+            console.log(response);
+            console.log(response.status);
+            console.log(response.ok);
+            console.log(response.headers);
+            return response.json();
+        }).then((response)=>{
+            console.log(response.timezone);
+        })
+
+        let c = fetch("https")
+
+    </script>
+</body>
+</html>

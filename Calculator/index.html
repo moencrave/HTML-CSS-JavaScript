@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Calculator</title>
+    <style>
+        :root {
+            --mainBackground: wheat;
+            --calcBackground: #8c6e44;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 10px;
+            font-family: "Roboto", monospace;
+            font-size: 18px;
+        }
+
+        .mainPage {
+            background-color: var(--mainBackground);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculatorContainer {
+            background-color: var(--calcBackground);
+            width: 260px;
+            min-width: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 2px solid black;
+        }
+
+        .displayText {
+            background-color: black;
+            color: white;
+            width: 100%;
+            height: 50px;
+            padding: 10px;
+            text-align: right;
+            font-size: 1.1rem;
+            overflow: hidden;
+        }
+
+        .buttonsContainer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .btn-design {
+            height: 50px;
+        }
+
+        .btn-design:hover {
+            background-color: #d0b073;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .btn-operator {
+            background-color: #9f7532;
+            color: white;
+        }
+
+        .btn-operator:hover {
+            background-color: #000000;
+            color: white;
+        }
+
+        #equals {
+            background-color: rgb(71, 156, 71);
+            color: white;
+            grid-template-columns: 1fr;
+            grid-column: span 2;
+            cursor: pointer;
+        }
+
+        #equals:hover {
+            background-color: #43f143;
+        }
+
+        #clear {
+            background-color: #d43f3f;
+            color: white;
+            grid-column: span 2;
+            cursor: pointer;
+        }
+
+        #clear:hover {
+            background-color: rgb(255, 1, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="mainPage">
+        <div class="calculatorContainer">
+            <input type="text" class="displayText" id="displayText" value="0" disabled>
+            <div class="buttonsContainer">
+                <button class="btn-design" data-value="7">7</button>
+                <button class="btn-design" data-value="8">8</button>
+                <button class="btn-design" data-value="9">9</button>
+                <button class="btn-design btn-operator" data-value="/">&divide;</button>
+                <button class="btn-design" data-value="4">4</button>
+                <button class="btn-design" data-value="5">5</button>
+                <button class="btn-design" data-value="6">6</button>
+                <button class="btn-design btn-operator" data-value="*">&times;</button>
+                <button class="btn-design" data-value="1">1</button>
+                <button class="btn-design" data-value="2">2</button>
+                <button class="btn-design" data-value="3">3</button>
+                <button class="btn-design btn-operator" data-value="-">-</button>
+                <button class="btn-design" data-value="Ans">Ans</button>
+                <button class="btn-design" data-value="0">0</button>
+                <button class="btn-design" data-value=".">.</button>
+                <button class="btn-design btn-operator" data-value="+">+</button>
+                <button class="btn-design" id="clear" data-value="C">C</button>
+                <button class="btn-design" id="equals" data-value="=">=</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let value = '';
+        let equation = '';
+        let prevAnswer = '';
+        displayText = document.querySelector('#displayText');
+        buttons = document.querySelectorAll('.btn-design')
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].addEventListener('click', () => {
+                if (buttons[i].getAttribute('data-value') === 'C') {
+                    displayText.value = '0';
+                    equation = '';
+                    return 0;
+                }
+                else if (buttons[i].getAttribute('data-value') === '=') {
+                    try {
+                        displayText.value = eval(equation).toString();
+                        prevAnswer = displayText.value;
+                        return 0;
+                    } catch (err) {
+                        displayText.value = "Error";
+                    }
+                }
+                else if (buttons[i].getAttribute('data-value') === 'Ans') {
+                    displayText.value = equation = prevAnswer;
+                }
+                else {
+                    value = buttons[i].getAttribute('data-value');
+                    if (displayText.value === '0' || displayText.value === "Error") {
+                        displayText.value = '';
+                        equation = '';
+                    }
+                    equation += value;
+                    displayText.value += buttons[i].innerText;
+                }
+            })
+        }
+    </script>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* Floating bubble button */
+        #cb-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c6dfa, #a855f7);
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow: 0 4px 24px rgba(124, 109, 250, 0.45);
+            transition: transform 0.2s;
+        }
+
+        #cb-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        /* Chat window */
+        #cb-window {
+            position: fixed;
+            bottom: 90px;
+            right: 24px;
+            z-index: 9998;
+            width: 360px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            display: none;
+            flex-direction: column;
+            font-family: 'DM Mono', monospace;
+            --accent: #7c6dfa;
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --border: #1e1e2e;
+            --text: #e8e8f0;
+        }
+
+        #cb-window.open {
+            display: flex;
+        }
+
+        #cb-header {
+            background: #13131a;
+            border-bottom: 1px solid #1e1e2e;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #cb-header .av {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #7c6dfa, #a855f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        #cb-header h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            color: #e8e8f0;
+        }
+
+        #cb-header p {
+            font-size: 11px;
+            color: #6b6b80;
+            margin-top: 1px;
+        }
+
+        #cb-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #6b6b80;
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        #cb-messages {
+            background: #13131a;
+            height: 300px;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #1e1e2e transparent;
+        }
+
+        .cb-msg {
+            display: flex;
+            gap: 8px;
+            animation: cbFade .2s ease forwards;
+            opacity: 0;
+        }
+
+        .cb-msg.user {
+            flex-direction: row-reverse;
+        }
+
+        @keyframes cbFade {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .cb-av {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .cb-msg.bot .cb-av {
+            background: linear-gradient(135deg, #7c6dfa, #a855f7);
+        }
+
+        .cb-msg.user .cb-av {
+            background: #1e1e2e;
+        }
+
+        .cb-bub {
+            max-width: 80%;
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.55;
+            word-break: break-word;
+            color: #e8e8f0;
+        }
+
+        .cb-msg.bot .cb-bub {
+            background: #141420;
+            border: 1px solid #1e1e2e;
+            border-top-left-radius: 3px;
+        }
+
+        .cb-msg.user .cb-bub {
+            background: #1a1a2e;
+            border: 1px solid rgba(124, 109, 250, .3);
+            border-top-right-radius: 3px;
+            color: #c4bfff;
+        }
+
+        .cb-dots {
+            display: flex;
+            gap: 4px;
+            padding: 2px 0;
+        }
+
+        .cb-dots span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #6b6b80;
+            animation: cbBounce 1.2s infinite;
+        }
+
+        .cb-dots span:nth-child(2) {
+            animation-delay: .2s
+        }
+
+        .cb-dots span:nth-child(3) {
+            animation-delay: .4s
+        }
+
+        @keyframes cbBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0)
+            }
+
+            30% {
+                transform: translateY(-4px)
+            }
+        }
+
+        #cb-input-row {
+            background: #13131a;
+            border-top: 1px solid #1e1e2e;
+            padding: 10px 12px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        #cb-input {
+            flex: 1;
+            background: #0a0a0f;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #e8e8f0;
+            font-family: 'DM Mono', monospace;
+            font-size: 12.5px;
+            resize: none;
+            outline: none;
+            max-height: 80px;
+            line-height: 1.5;
+            transition: border-color .2s;
+        }
+
+        #cb-input:focus {
+            border-color: #7c6dfa;
+        }
+
+        #cb-input::placeholder {
+            color: #6b6b80;
+        }
+
+        #cb-send {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #7c6dfa;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: opacity .2s;
+        }
+
+        #cb-send:hover {
+            opacity: .85;
+        }
+
+        #cb-send:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        #cb-send svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+    </style>
+
+    <button id="cb-toggle" title="Chat with AI">🤖</button>
+
+    <div id="cb-window">
+        <div id="cb-header">
+            <div class="av">🤖</div>
+            <div>
+                <h3>AI Assistant</h3>
+                <p>Powered by GPT-4o Mini</p>
+            </div>
+            <button id="cb-close">✕</button>
+        </div>
+        <div id="cb-messages"></div>
+        <div id="cb-input-row">
+            <textarea id="cb-input" rows="1" placeholder="Ask me anything…" maxlength="500"></textarea>
+            <button id="cb-send">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // Change this to your deployed backend
+            var API = "http://localhost:5000/chat";
+
+            var win = document.getElementById("cb-window");
+            var toggle = document.getElementById("cb-toggle");
+            var close = document.getElementById("cb-close");
+            var msgs = document.getElementById("cb-messages");
+            var input = document.getElementById("cb-input");
+            var send = document.getElementById("cb-send");
+            var opened = false;
+
+            toggle.onclick = function () {
+                opened = !opened;
+                win.classList.toggle("open", opened);
+                toggle.textContent = opened ? "✕" : "🤖";
+                if (opened && !msgs.children.length) addMsg("bot", "👋 Hi! How can I help you today?");
+                if (opened) input.focus();
+            };
+
+            close.onclick = function () {
+                opened = false;
+                win.classList.remove("open");
+                toggle.textContent = "🤖";
+            };
+
+            function addMsg(role, text) {
+                var wrap = document.createElement("div");
+                wrap.className = "cb-msg " + role;
+                var av = document.createElement("div");
+                av.className = "cb-av";
+                av.textContent = role === "bot" ? "🤖" : "👤";
+                var bub = document.createElement("div");
+                bub.className = "cb-bub";
+                bub.textContent = text;
+                wrap.appendChild(av); wrap.appendChild(bub);
+                msgs.appendChild(wrap);
+                msgs.scrollTop = msgs.scrollHeight;
+            }
+
+            function showTyping() {
+                var wrap = document.createElement("div");
+                wrap.className = "cb-msg bot"; wrap.id = "cb-typing";
+                var av = document.createElement("div"); av.className = "cb-av"; av.textContent = "🤖";
+                var bub = document.createElement("div"); bub.className = "cb-bub";
+                bub.innerHTML = '<div class="cb-dots"><span></span><span></span><span></span></div>';
+                wrap.appendChild(av); wrap.appendChild(bub);
+                msgs.appendChild(wrap); msgs.scrollTop = msgs.scrollHeight;
+            }
+
+            function removeTyping() { var t = document.getElementById("cb-typing"); if (t) t.remove(); }
+
+            async function sendMsg() {
+                var text = input.value.trim(); if (!text) return;
+                input.value = ""; input.style.height = "auto"; send.disabled = true;
+                addMsg("user", text); showTyping();
+                try {
+                    var r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) });
+                    var d = await r.json(); removeTyping();
+                    addMsg("bot", d.error ? "⚠️ " + d.error : d.reply);
+                } catch { removeTyping(); addMsg("bot", "⚠️ Server unavailable."); }
+                finally { send.disabled = false; }
+            }
+
+            input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 80) + "px"; });
+            input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+            send.addEventListener("click", sendMsg);
+        })();
+    </script>
+
+
+
+
+</body>
+
+</html>

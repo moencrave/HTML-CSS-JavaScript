@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Cube</title>
+    <style>
+        * {
+            margin: 0;
+        }
+
+        main {
+            height: 100vh;
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 800px;
+        }
+
+        .container {
+            transform-style: preserve-3d;
+            position: relative;
+            transform: rotateX(30deg) rotateY(30deg);
+            height: 200px;
+            width: 200px;
+            /* background-color: rgb(0, 79, 148); */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .container div {
+            width: 200px;
+            height: 200px;
+            background-color: rgba(43, 201, 156);
+            position: absolute;
+            border: 2px solid white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box_right {
+            transform: rotateY(90deg);
+            left: 50%;
+        }
+
+        .box_left {
+            transform: rotateY(90deg);
+            right: 50%;
+        }
+
+        .box_upper {
+            bottom: 50%;
+            transform: rotateX(90deg);
+        }
+
+        .box_lower {
+            top: 50%;
+            transform: rotateX(90deg);
+        }
+
+        .box_back {
+            transform: translateZ(100px);
+        }
+
+        .box_front {
+            transform: translateZ(-100px);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="container">
+            <div class="box_upper">Upper</div>
+            <div class="box_lower">Lower</div>
+            <div class="box_left">Left</div>
+            <div class="box_right">Right</div>
+            <div class="box_front">Front</div>
+            <div class="box_back">Back</div>
+        </div>
+    </main>
+
+    <!-- Learn the below script -->
+    <script>
+        container = document.querySelector('.container');
+        // container.addEventListener('mousemove', (e) => {
+        //     let x = (e.clientY - window.innerHeight / 2) / 5;
+        //     let y = (e.clientX - window.innerWidth / 2) / 5;
+
+        //     container.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
+        // });
+
+        let currentX = 0, currentY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            let targetX = (e.clientY - window.innerHeight / 2) / 5;
+            let targetY = (e.clientX - window.innerWidth / 2) / 5;
+
+            currentX += (targetX - currentX) * 1;
+            currentY += (targetY - currentY) * 1;
+
+            container.style.transform = `rotateX(${currentX}deg) rotateY(${currentY}deg)`;
+        });
+    </script>
+</body>
+
+</html>

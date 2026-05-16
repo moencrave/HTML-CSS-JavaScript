@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree</title>
+    <style>
+        .abc{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class=" container clickButton">
+        <h1 id = " ahmadisgay" class=" abc clickButton"><b style="color: red;" class="new">Ahmad is gay</b></h1>
+    </div>
+
+    <button id = "button2" class="clickButton">Click me</button>
+
+    <script>
+        let c = document.getElementsByTagName("h1")[0];
+        let e = document.querySelector("#button2")
+        c.classList.remove(".abc")
+        e.addEventListener("click", ()=>{
+            setInterval(()=>{
+                c.classList.toggle("abc");
+            }, 1000)
+        })
+
+
+    </script>
+</body>
+</html>

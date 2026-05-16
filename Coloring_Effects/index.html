@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coloring Effects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        main {
+            background: linear-gradient(45deg, #70b4d7, white);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle {
+            background-color: #26bee0;
+            height: 500px;
+            width: 500px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="circle">
+
+        </div>
+    </main>
+
+    <!-- Learn the below script -->
+    <script>
+        circleContainer = document.getElementsByClassName('circle')[0];
+        circleContainer.addEventListener('mousemove', (e) => {
+            const rect = circleContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            circleContainer.style.background = `radial-gradient(circle at ${x}px ${y}px, #26bee0, transparent 10%), #296f7f`;
+        })
+    </script>
+</body>
+
+</html>

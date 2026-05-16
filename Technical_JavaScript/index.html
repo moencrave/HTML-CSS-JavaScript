@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+
+        container = document.createElement('div');
+        container.classList.add("container");
+        container.style.height = '50vh';
+        container.style.width = '50vh';
+        container.style.backgroundColor = 'white';
+        container.innerText = 'Hello';
+        document.body.appendChild(container);
+        console.log(typeof (container), container)
+
+        func1 = () => {
+            return "Hello"
+        }
+        console.log(typeof (func1), '\n', func1)
+        console.log(typeof (func1()), '\n', func1())
+
+        function func2() {
+            return 'Hello 2';
+        }
+        console.log(typeof (func2), '\n', func2)
+        console.log(typeof (func2()), '\n', func2())
+
+        func3 = function () {
+            return "Hello 3"
+        }
+        console.log(typeof (func3), '\n', func3)
+        console.log(typeof (func3()), '\n', func3())
+
+        list1 = [1, 2, 3, 4]
+        console.log(typeof (list1), list1)
+
+        list2 = [...list1, 5, 6]
+        console.log(typeof (list2), list2)
+
+        list3 = [...list2, { 1: "Alice" }, { 1: "Moeed" }]
+        console.log(typeof (list3), list3)
+
+        console.log(list3[6])
+
+        const list1Double = list1.map(n => n * 2)
+        console.log(list1Double);
+
+        const list2Double = list2.filter(n => n % 2 === 0)
+        console.log(list2Double);
+
+        const list3Double = list3.reduce((accumulator, n) => n + accumulator, 0)
+        console.log(list3Double);
+
+        console.log([list1, list2, list3].flat())
+
+        // setTimeout(() => {
+        //     console.log('Timeout Me');
+        // }, 2000)
+
+        // setInterval(() => {
+        //     console.log('Interval Me');
+        // }, 1000)
+
+        // console.log(navigator.userAgent);
+        // console.log(navigator.platform);
+        // console.log(navigator.appVersion);
+
+        document.cookie;
+
+
+    </script>
+
+
+
+</body>
+
+</html>

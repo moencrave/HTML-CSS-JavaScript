@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Events - Java</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            background-color: #484646;
+        }
+
+        .boxesContainer{
+            width: 100%;
+            height: 20vh;
+            display: flex;
+            gap: 10px;
+            background-color: aqua;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .boxesContainer div{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 20vw;
+            background-color: rgb(175, 175, 175);
+            height: 20vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="boxesContainer">
+        <div class="box1">Mouse Enter & Leave</div>
+        <div class="box2">Mouse Clicked</div>
+        <div class="box3">Mouse Up & Down</div>
+        <div class="box4">Mouse Double Click</div>
+        <div class="box5">Mouse Move</div>
+    </div>
+
+    <script>
+        boxOne = document.querySelector('.box1');
+        boxOne.addEventListener('mouseenter', () => {
+            document.body.style.backgroundColor = 'red';
+        })
+        
+        boxOne.addEventListener('mouseleave', () => {
+            document.body.style.backgroundColor = '#484646';
+        })
+        
+        boxTwo = document.querySelector('.box2');
+        boxTwo.addEventListener('click', () => {
+            document.body.style.backgroundColor = 'red';
+        })
+        
+        boxThree = document.querySelector('.box3');
+        boxThree.addEventListener('mousedown', () => {
+            document.body.style.backgroundColor = 'red';
+        })
+        
+        boxThree.addEventListener('mouseup', () => {
+            document.body.style.backgroundColor = '#484646';
+        })
+        
+        boxFour = document.querySelector('.box4');
+        boxFour.addEventListener("dblclick", () => {
+            document.body.style.backgroundColor = 'red';
+        })
+        
+        boxFive = document.querySelector('.box5');
+        boxFive.addEventListener('mousemove', () => {
+            document.body.style.backgroundColor = 'red';
+        })
+    </script>
+</body>
+</html>
